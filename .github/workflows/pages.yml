@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Restore link preview image if stored as base64 text
         run: |
-                    if ! head -c 8 og-card.png | cmp -s - <(printf '\x89PNG\r\n\x1a\n'); then
+          if ! head -c 8 og-card.png | cmp -s - <(printf '\x89PNG\r\n\x1a\n'); then
             base64 -d og-card.png > /tmp/og-card.png && mv /tmp/og-card.png og-card.png
           fi
           file og-card.png
