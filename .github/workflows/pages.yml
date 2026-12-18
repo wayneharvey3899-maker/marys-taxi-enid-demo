@@ -20,12 +20,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Restore link preview image if stored as base64 text
         run: |
-          SIG=$(printf '\211PNG\r\n\032\n')
-          if ! head -c 8 og-card.png | cmp -s - <(printf '%b' "$SIG"); then
+                    if ! head -c 8 og-card.png | cmp -s - <(printf '\x89PNG\r\n\x1a\n'); then
             base64 -d og-card.png > /tmp/og-card.png && mv /tmp/og-card.png og-card.png
           fi
           file og-card.png
-          head -c 8 og-card.png | cmp -s - <(printf '%b' "$SIG") || { echo "og-card.png is not a PNG"; exit 1; }
+          head -c 8 og-card.png | cmp -s - <(printf '\x89PNG\r\n\x1a\n') || { echo "og-card.png is not a PNG"; exit 1; }
           if [ -n "$(git status --porcelain og-card.png)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
