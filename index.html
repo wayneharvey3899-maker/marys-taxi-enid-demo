@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mary's Taxi - Enid, Oklahoma | Senior-Friendly Ride Scheduling</title>
+<meta name="description" content="Mary's Taxi, Enid, Oklahoma. Simple, respectful, senior-friendly ride scheduling with large buttons and easy steps: book a ride, check your ride, or cancel a ride.">
+<meta name="theme-color" content="#4a0e6b">
+<link rel="canonical" href="https://wayneharvey3899-maker.github.io/marys-taxi-enid-demo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mary's Taxi">
+<meta property="og:title" content="Mary's Taxi &middot; Enid, Oklahoma">
+<meta property="og:description" content="Mary's Taxi, Enid, Oklahoma. Simple, respectful, senior-friendly ride scheduling with large buttons and easy steps: book a ride, check your ride, or cancel a ride.">
+<meta property="og:url" content="https://wayneharvey3899-maker.github.io/marys-taxi-enid-demo/">
+<meta property="og:image" content="https://wayneharvey3899-maker.github.io/marys-taxi-enid-demo/og-card.png">
+<meta property="og:image:secure_url" content="https://wayneharvey3899-maker.github.io/marys-taxi-enid-demo/og-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mary's Taxi, Enid, Oklahoma. Simple, respectful, senior-friendly ride scheduling.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mary's Taxi &middot; Enid, Oklahoma">
+<meta name="twitter:description" content="Mary's Taxi, Enid, Oklahoma. Simple, respectful, senior-friendly ride scheduling with large buttons and easy steps: book a ride, check your ride, or cancel a ride.">
+<meta name="twitter:image" content="https://wayneharvey3899-maker.github.io/marys-taxi-enid-demo/og-card.png">
+<meta name="twitter:image:alt" content="Mary's Taxi, Enid, Oklahoma. Simple, respectful, senior-friendly ride scheduling.">
+<link rel="icon" href="og-card.png">
+<link rel="stylesheet" href="style.css">
+</head><body class="senior">
+
+<!-- ============ MARY'S JITTERBUG-FRIENDLY SENIOR SCREENS (one action per screen) ============ -->
+<div id="maryApp">
+  <div class="s-demo" role="note" aria-label="Demo Mode badge. This is a practice version. No live calls or text messages are sent.">
+    <span class="s-demo-badge">DEMO MODE</span> Practice version &mdash; No Live Calls/SMS
+  </div>
+  <header class="s-head">
+    <h1>&#128661; Mary's Taxi</h1>
+    <p class="s-sub">Enid, Oklahoma</p>
+  </header>
+
+  <main class="s-main">
+    <!-- HOME -->
+    <section id="s-home" class="s-screen active" aria-labelledby="s-home-title">
+      <h2 id="s-home-title">Hello! What do you need?</h2>
+      <button class="s-btn s-primary" data-go="book-name" aria-label="Tap here to book a ride. Starts booking a new ride.">&#128663; TAP HERE TO BOOK A RIDE</button>
+      <button class="s-btn s-blue" data-go="check" aria-label="Check my ride. See your ride and confirmation code.">&#128269; CHECK MY RIDE</button>
+      <button class="s-btn s-red" data-go="cancel" aria-label="Cancel a ride. Choose a ride to cancel.">&#10060; CANCEL A RIDE</button>
+      <p class="s-priority">Mary's Taxi always gets the first rides.</p>
+    </section>
+
+    <!-- BOOK STEP 1: NAME -->
+    <section id="s-book-name" class="s-screen" aria-labelledby="s-name-title">
+      <p class="s-step">Step 1 of 4</p>
+      <h2 id="s-name-title">What is your name?</h2>
+      <form id="sNameForm" novalidate>
+        <label class="s-label" for="sName">Type your name here</label>
+        <input class="s-input" id="sName" name="rider_name" autocomplete="name" autocapitalize="words"
+               aria-label="Your name. Type your first and last name.">
+        <div id="sNameMsg" class="s-msg" role="alert" aria-live="assertive"></div>
+        <button class="s-btn s-primary" type="submit" aria-label="Next. Go to the phone number step.">NEXT &#10145;</button>
+      </form>
+      <button class="s-btn s-back" data-go="home" aria-label="Go back to the home screen.">&#11013; GO BACK</button>
+    </section>
+
+    <!-- BOOK STEP 2: PHONE -->
+    <section id="s-book-phone" class="s-screen" aria-labelledby="s-phone-title">
+      <p class="s-step">Step 2 of 4</p>
+      <h2 id="s-phone-title">What is your phone number?</h2>
+      <form id="sPhoneForm" novalidate>
+        <label class="s-label" for="sPhone">Type your 10-digit phone number</label>
+        <input class="s-input" id="sPhone" name="rider_phone" type="tel" inputmode="tel" autocomplete="tel"
+               placeholder="580-555-0100" aria-label="Your phone number. Type your 10 digit phone number.">
+        <div id="sPhoneMsg" class="s-msg" role="alert" aria-live="assertive"></div>
+        <button class="s-btn s-primary" type="submit" aria-label="Next. Go to the pick-up time step.">NEXT &#10145;</button>
+      </form>
+      <button class="s-btn s-back" data-go="book-name" aria-label="Go back to the name step.">&#11013; GO BACK</button>
+    </section>
+
+    <!-- BOOK STEP 3: ONE-TAP PICKUP / TIME -->
+    <section id="s-book-choice" class="s-screen" aria-labelledby="s-choice-title">
+      <p class="s-step">Step 3 of 4</p>
+      <h2 id="s-choice-title">When should we pick you up?</h2>
+      <p class="s-help">Just tap one button. Nothing to type.</p>
+      <div id="sWhenBtns" class="s-choices"></div>
+
+      <h3 class="s-h3">Where should we pick you up?</h3>
+      <div id="sPickupBtns" class="s-choices" role="group" aria-label="Choose your pick-up place. Tap one."></div>
+      <p class="s-chosen" id="sPickupChosen" aria-live="polite"></p>
+
+      <details class="s-more">
+        <summary aria-label="More places and drop-off choices. Optional.">More places / drop-off (optional) &#9662;</summary>
+        <h3 class="s-h3">Where are you going?</h3>
+        <div id="sDropBtns" class="s-choices" role="group" aria-label="Choose your drop-off place. Optional."></div>
+      </details>
+
+      <div id="sChoiceMsg" class="s-msg" role="alert" aria-live="assertive"></div>
+      <button class="s-btn s-primary" id="sChoiceNext" aria-label="Next. Go to the confirm my ride step.">NEXT &#10145;</button>
+      <button class="s-btn s-back" data-go="book-phone" aria-label="Go back to the phone number step.">&#11013; GO BACK</button>
+    </section>
+
+    <!-- BOOK STEP 4: CONFIRM -->
+    <section id="s-book-confirm" class="s-screen" aria-labelledby="s-confirm-title">
+      <p class="s-step">Step 4 of 4</p>
+      <h2 id="s-confirm-title">Is this right?</h2>
+      <div class="s-summary" id="sSummary" aria-live="polite"></div>
+      <div id="sBookMsg" class="s-msg" role="alert" aria-live="assertive"></div>
+      <button class="s-btn s-green" id="sConfirmBtn" aria-label="Confirm my ride. Books the ride shown above.">&#9989; CONFIRM MY RIDE</button>
+      <button class="s-btn s-back" data-go="book-choice" aria-label="Go back to change the pick-up time or place.">&#11013; GO BACK</button>
+    </section>
+
+    <!-- BOOKED: CONFIRMATION CODE -->
+    <section id="s-book-done" class="s-screen" aria-labelledby="s-done-title">
+      <h2 id="s-done-title">&#9989; Your ride is booked!</h2>
+      <p class="s-help">Your confirmation code is:</p>
+      <div class="s-code" id="sDoneCode" aria-live="polite"></div>
+      <div class="s-summary" id="sDoneSummary"></div>
+      <p class="s-help">Please remember this code. You can use it to check or cancel your ride.</p>
+      <button class="s-btn s-primary" data-go="home" aria-label="Go back to the home screen.">&#127968; GO BACK TO HOME</button>
+    </section>
+
+    <!-- CHECK MY RIDE -->
+    <section id="s-check" class="s-screen" aria-labelledby="s-check-title">
+      <h2 id="s-check-title">&#128269; Check my ride</h2>
+      <div id="sCheckResults" class="s-results" aria-live="polite"></div>
+      <button class="s-btn s-blue" id="sCheckRefresh" aria-label="Check again for my rides.">&#128260; CHECK AGAIN</button>
+      <details class="s-more" id="sCheckLookup">
+        <summary aria-label="Look up a ride with a phone number or code.">Look up with my phone number or code &#9662;</summary>
+        <form id="sCheckForm" novalidate>
+          <label class="s-label" for="sCheckQ">Phone number or confirmation code</label>
+          <input class="s-input" id="sCheckQ" type="text" placeholder="580-555-0100 or MT-1234"
+                 aria-label="Type your phone number or your confirmation code.">
+          <button class="s-btn s-primary" type="submit" aria-label="Find my ride.">FIND MY RIDE</button>
+        </form>
+      </details>
+      <button class="s-btn s-back" data-go="home" aria-label="Go back to the home screen.">&#11013; GO BACK</button>
+    </section>
+
+    <!-- CANCEL A RIDE -->
+    <section id="s-cancel" class="s-screen" aria-labelledby="s-cancel-title">
+      <h2 id="s-cancel-title">&#10060; Cancel a ride</h2>
+      <p class="s-help">Tap the ride you want to cancel.</p>
+      <div id="sCancelResults" class="s-results" aria-live="polite"></div>
+      <details class="s-more" id="sCancelLookup">
+        <summary aria-label="Find a ride to cancel with a phone number or code.">Find with my phone number or code &#9662;</summary>
+        <form id="sCancelForm" novalidate>
+          <label class="s-label" for="sCancelQ">Phone number or confirmation code</label>
+          <input class="s-input" id="sCancelQ" type="text" placeholder="580-555-0100 or MT-1234"
+                 aria-label="Type your phone number or your confirmation code.">
+          <button class="s-btn s-primary" type="submit" aria-label="Find my ride to cancel.">FIND MY RIDE</button>
+        </form>
+      </details>
+      <button class="s-btn s-back" data-go="home" aria-label="Go back to the home screen.">&#11013; GO BACK</button>
+    </section>
+
+    <!-- CANCEL CONFIRM (one question) -->
+    <section id="s-cancel-confirm" class="s-screen" aria-labelledby="s-cc-title">
+      <h2 id="s-cc-title">Cancel this ride?</h2>
+      <div class="s-summary" id="sCancelSummary"></div>
+      <div id="sCancelMsg" class="s-msg" role="alert" aria-live="assertive"></div>
+      <button class="s-btn s-red" id="sCancelYes" aria-label="Yes, cancel this ride.">YES, CANCEL THIS RIDE</button>
+      <button class="s-btn s-green" data-go="cancel" aria-label="No, keep my ride.">NO, KEEP MY RIDE</button>
+      <button class="s-btn s-back" data-go="cancel" aria-label="Go back to the cancel a ride screen.">&#11013; GO BACK</button>
+    </section>
+
+    <!-- CANCELLED -->
+    <section id="s-cancel-done" class="s-screen" aria-labelledby="s-cd-title">
+      <h2 id="s-cd-title">Your ride is cancelled.</h2>
+      <div class="s-summary" id="sCancelDoneSummary"></div>
+      <button class="s-btn s-primary" data-go="home" aria-label="Go back to the home screen.">&#127968; GO BACK TO HOME</button>
+    </section>
+  </main>
+
+  <footer class="s-foot">
+    <p>Demo Mode &mdash; Practice version (No Live Calls/SMS) &bull; Sample data is fictional</p>
+    <button class="s-admin-link" id="openAdmin" aria-label="Dispatch and Demo Board, for admin use only. Opens the Mary's Taxi dispatch console and daily schedule.">&#9881; Dispatch / Demo Board (Admin)</button>
+  </footer>
+</div>
+
+<!-- ============ DISPATCH / DEMO BOARD (ADMIN) - original full console, kept intact ============ -->
+<div id="adminApp" hidden>
+<div class="demo-banner">Demo Mode &mdash; Practice version (No Live Calls/SMS) &bull; Sample data is fictional</div>
+<div class="priority-banner">Mary's Taxi Dispatch Board &mdash; Enid, Oklahoma</div>
+<header><h1>🚕 Mary's Taxi <small>Enid, Oklahoma</small> <button id="exitAdmin" class="admin-exit" aria-label="Return to Mary's senior screen">&#11013; Back to Mary's Screen</button></h1>
+<nav id="tabs">
+  <button data-tab="book" class="active">Book a Ride</button>
+  <button data-tab="lookup">My Ride Lookup</button>
+  <button data-tab="dispatch">Dispatch Console</button>
+  <button data-tab="priority">Daily Schedule</button>
+</nav></header>
+<main>
+<section id="tab-book" class="tab active">
+  <div class="card"><h2>Book a Ride</h2>
+  <form id="bookForm" novalidate>
+    <div class="grid2">
+      <label>Your name *<input name="rider_name" required autocomplete="name"></label>
+      <label>Phone *<input name="rider_phone" type="tel" placeholder="580-555-0100" required></label>
+      <label>Email (optional)<input name="rider_email" type="email"></label>
+      <label>Passengers<input name="passengers" type="number" min="1" max="8" value="1"></label>
+    </div>
+    <label>Pickup address *<input name="pickup_address" id="pickup" required></label>
+    <div class="chips" data-target="pickup"></div>
+    <label>Drop-off address *<input name="dropoff_address" id="dropoff" required></label>
+    <div class="chips" data-target="dropoff"></div>
+    <label>Date<input type="date" name="ride_date" id="rideDate"></label>
+    <div><b>Pick-up time</b> <span class="hint">(America/Chicago; greyed = full or past)</span>
+      <div id="slotGrid" class="slots"></div><input type="hidden" name="time_slot" id="timeSlot"></div>
+    <label class="check"><input type="checkbox" id="roundTrip"> Round trip</label>
+    <div id="returnBox" hidden><b>Return time</b><div id="retGrid" class="slots"></div><input type="hidden" id="retSlot"></div>
+    <label>Accessibility needs<textarea name="accessibility_notes" rows="2" placeholder="Wheelchair, walker, assistance..."></textarea></label>
+    <label>Special notes<textarea name="special_notes" rows="2"></textarea></label>
+    <button class="primary" type="submit">Request Ride</button>
+    <div id="bookMsg" class="msg"></div>
+  </form></div>
+  <div id="confirmCard" class="card confirm" hidden></div>
+</section>
+
+<section id="tab-lookup" class="tab">
+  <div class="card"><h2>My Ride Lookup</h2>
+  <form id="lookupForm" class="row"><input id="lookupQ" placeholder="MT-1234 or phone number" required><button class="primary">Find My Ride</button></form>
+  <div id="lookupMsg" class="msg"></div><div id="lookupResults"></div></div>
+</section>
+
+<section id="tab-dispatch" class="tab">
+  <div id="kpis" class="kpis"></div>
+  <div class="card"><h3>Fleet <span class="hint">(click a status to change)</span></h3><div id="fleet" class="fleet"></div>
+    <p style="margin:10px 0 0"><button id="resetDemo" class="sm" type="button">Reset Demo Data</button></p></div>
+  <div class="card"><div class="row filters">
+    <label>Date<input type="date" id="fDate"></label>
+    <label>Status<select id="fStatus"><option value="">All</option></select></label>
+    <label class="grow">Search<input id="fQ" placeholder="name, phone, address, code"></label>
+    <button id="fRefresh" class="primary">Refresh</button>
+    <button id="fAll" type="button">All dates</button>
+  </div>
+  <div id="rideList"></div></div>
+</section>
+
+<section id="tab-priority" class="tab">
+  <div class="card"><h3>Mary's Taxi Daily Schedule</h3>
+    <p class="hint">Rides booked for each time slot on the selected date.</p>
+    <div class="row filters"><label>Date<input type="date" id="pDate"></label><button id="pRefresh" class="primary">Refresh</button></div>
+    <div id="priorityMsg" class="msg"></div>
+    <div id="priorityView"></div>
+  </div>
+</section>
+</main>
+<footer>Demo Mode (No Live Calls/SMS) &bull; Sample data stays in this browser &bull; Times are America/Chicago</footer>
+</div>
+<script src="app.js"></script>
+</body></html>
